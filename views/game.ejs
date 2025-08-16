@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bingo Game - Room <%= roomId %></title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="game-page">
+    <div class="game-container">
+        <!-- Game Header -->
+        <header class="game-header">
+            <div class="game-info">
+                <h1><i class="fas fa-dice"></i> Bingo Online</h1>
+                <div class="room-info">
+                    <span>Room: <code id="roomCode"><%= roomId %></code></span>
+                    <button id="copyRoom" class="copy-btn" title="Copy room code">
+                        <i class="fas fa-copy"></i>
+                    </button>
+                    <button id="shareRoom" class="share-btn" title="Share room link">
+                        <i class="fas fa-share-alt"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="game-controls">
+                <button id="leaveGame" class="btn btn-danger">
+                    <i class="fas fa-sign-out-alt"></i> Leave
+                </button>
+            </div>
+        </header>
+
+        <div class="game-layout">
+            <!-- Left Sidebar - Players -->
+            <aside class="players-sidebar">
+                <div class="players-header">
+                    <h3><i class="fas fa-users"></i> Players</h3>
+                    <span id="playerCount">0/4</span>
+                </div>
+                <div id="playersList" class="players-list"></div>
+                
+                <div class="game-status">
+                    <div id="gameState" class="status-indicator waiting">
+                        <i class="fas fa-clock"></i> Waiting for players
+                    </div>
+                    <button id="startGameBtn" class="btn btn-success" style="display: none;">
+                        <i class="fas fa-play"></i> Start Game
+                    </button>
+                </div>
+            </aside>
+
+            <!-- Main Game Area -->
+            <main class="game-main">
+                <!-- Current Number Display -->
+                <div class="number-display">
+                    <div class="current-number" id="currentNumber">
+                        <span class="number-label">Next Number</span>
+                        <span class="number-value">--</span>
+                    </div>
+                    <button id="callNumberBtn" class="btn btn-primary" style="display: none;">
+                        <i class="fas fa-dice"></i> Call Number
+                    </button>
+                </div>
+
+                <!-- Bingo Card -->
+                <div class="bingo-card-container">
+                    <div class="bingo-card">
+                        <div class="card-header">
+                            <div class="letter">B</div>
+                            <div class="letter">I</div>
+                            <div class="letter">N</div>
+                            <div class="letter">G</div>
+                            <div class="letter">O</div>
+                        </div>
+                        <div id="bingoGrid" class="card-grid"></div>
+                    </div>
+                </div>
+
+                <!-- Called Numbers -->
+                <div class="called-numbers">
+                    <h4><i class="fas fa-list"></i> Called Numbers</h4>
+                    <div id="calledNumbersList" class="numbers-list"></div>
+                </div>
+            </main>
+
+            <!-- Right Sidebar - Chat -->
+            <aside class="chat-sidebar">
+                <div class="chat-header">
+                    <h3><i class="fas fa-comments"></i> Chat</h3>
+                </div>
+                <div id="chatMessages" class="chat-messages"></div>
+                <div class="chat-input">
+                    <input type="text" id="messageInput" placeholder="Type a message..." maxlength="200">
+                    <button id="sendMessage" class="btn btn-primary">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </aside>
+        </div>
+    </div>
+
+    <!-- Winner Modal -->
+    <div id="winnerModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-trophy"></i> BINGO!</h2>
+            </div>
+            <div class="modal-body text-center">
+                <div class="winner-animation">🎉</div>
+                <h3 id="winnerName">Player Name</h3>
+                <p>Congratulations! You got BINGO!</p>
+                <div class="modal-actions">
+                    <button id="playAgainBtn" class="btn btn-success">Play Again</button>
+                    <button id="leaveAfterWin" class="btn btn-secondary">Leave Game</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Modal -->
+    <div id="loadingModal" class="modal">
+        <div class="modal-content small">
+            <div class="modal-body text-center">
+                <div class="loading-spinner"></div>
+                <p id="loadingText">Loading game...</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const ROOM_ID = '<%= roomId %>';
+    </script>
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/js/game.js"></script>
+</body>
+</html>
